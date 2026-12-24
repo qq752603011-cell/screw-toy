@@ -532,7 +532,7 @@ function startGame() {
   function screenOf(i) { const p = screws[i].hit.localToWorld(V(0, 0, .09)); p.project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; }
   function pick(x, y) {
     scene.updateMatrixWorld(); const i = cast(x, y); if (i >= 0) return i;
-    return screws.map((_, k) => k).filter(k => S.on[k]).map(k => { const [a, b] = screenOf(k); return [Math.hypot(a - x, b - y), k, a, b]; }).filter(c => c[0] < 24).sort((a, b) => a[0] - b[0]).map(c => (cast(c[2], c[3]) === c[1] ? c[1] : -1)).find(k => k >= 0) ?? -1;
+    return screws.map((_, k) => k).filter(k => S.on[k]).map(k => { const [a, b] = screenOf(k); return [Math.hypot(a - x, b - y), k, a, b]; }).filter(c => c[0] < 24).sort((a, b) => a[0] - b[0]).map(c => (cast(c[2] + .7, c[3] + .4) === c[1] ? c[1] : -1)) /* 偏一点：射线正中圆心顶点时会漏判 */.find(k => k >= 0) ?? -1;
   }
   const ptr = new Map(); let moved = 0, pinch = 0;
   const turn = (dx, dy) => { yaw += dx; pitch = Math.max(-1.45, Math.min(1.45, pitch + dy)); dirty = true; };
